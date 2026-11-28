@@ -1,211 +1,128 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="page.css">
-    <title>Inscription</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="page.css " />
+  <title>Orientation des étudiants</title>
 </head>
-<body> 
+<body>
+  <nav class="side-nav">
+    <a href="#step1"><b>1</b><span>Étudiants</span></a>
+    <a href="#step2"><b>2</b><span>Spécialisations</span></a>
+    <a href="#step3"><b>3</b><span>Critères</span></a>
+    <a href="#step4"><b>4</b><span>Évaluation</span></a>
+    <a href="#step5"><b>5</b><span>Résultats</span></a>
+  </nav>
 
-    <!1)First>
-       <form id="first">
-                 
-          <div class="sectionn">
-             <p class="number">1 </p>
-              <h1 class="title">Adding student data</h1>
-          </div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◆</span>
+        <div>
+          <h1 class="brand-title">Orientation des étudiants</h1>
+          <p class="brand-subtitle">Système d'aide à la décision (Weighted Sum Model)</p>
+        </div>
+      </div>
+    </header>
 
-         <label>First Name</label>
-         <input type="text" name="First Name"><br><br>
+    <main class="container">
 
-         <label>Last Name</label>
-         <input type="text" name="Last Name"><br><br>
-
-         <label>Email</label>
-         <input type="text" name="Email"><br><br>
-
-         <label>General average</label>
-         <input type="number" name="General average" step="0.01"><br><br>
-
-         <button type="submit">Enregistrer</button>
-       </form><br>
-        
-       <!2)Second>
-       <form id="second" >
-
-           <div class="sectionn">
-             <p class="number">2</p>
-             <h1 class="title">Adding specializations</h1>
-          </div>
-
-          <div id="form second">
-            <label >New specializations</label>
-          <div class="inputt second"><input type="text" placeholder="New specializations"><button type="submit">Enregistrer</button></div>
-          </div>
-          
-          <table border="1">
-            <thead>
-             <tr>
-               <th>Code</th>
-               <th>Specializations</th>
-               <th></th>
-             </tr>
-            </thead>
-            <tbody>
-             <tr>
-               <td>p1</td>
-               <td>Ai</td>
-               <td><button type="button">Modifier</button> <button type="button">Supprimer</button></td>
-             </tr>
-             <tr>
-               <td>P2</td>
-               <td>cyber security</td>
-               <td><button type="button">Modifier</button> <button type="button">Supprimer</button></td>
-             </tr>
-             <tr>
-               <td>p3</td>
-               <td>Data Science</td>
-               <td><button type="button">Modifier</button> <button type="button">Supprimer</button></td>
-             </tr>
-             <tr>
-               <td>p4</td>
-               <td>System dinformation</td>
-               <td><button type="button">Modifier</button> <button type="button">Supprimer</button></td>
-             </tr>
-            </tbody>
+      <!-- 1 -->
+      <section class="card step-card" id="step1">
+        <div class="step-header">
+          <span class="step-number">1</span>
+          <div><h2>Ajout des données d'un étudiant</h2><p>Gérez la liste des étudiants.</p></div>
+        </div>
+        <form id="first" class="form-grid">
+          <div class="field"><label for="firstName">First Name</label><input id="firstName" type="text" required /></div>
+          <div class="field"><label for="lastName">Last Name</label><input id="lastName" type="text" required /></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" required /></div>
+          <div class="field"><label for="avg">General average (0 → 20)</label><input id="avg" type="number" step="0.01" min="0" max="20" required /></div>
+          <div class="actions"><button type="submit" class="btn primary">Enregistrer</button></div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Étudiant</th><th>Email</th><th>Moyenne</th><th></th></tr></thead>
+            <tbody id="studentsBody"></tbody>
           </table>
-       </form><br>
-        
-       <!3)Third>
-        <form id="Third">
+        </div>
+      </section>
 
-             <div class="sectionn">
-             <p class="number">3</p>
-             <h1 class="title">Gestion des criteres et des poids</h1>
-          </div>
-            
-           <label>Course</label>
-           <input type="text" name="Course" required><br><br>
-
-           <label>Poids</label>
-           <input type="text" name="Poids" min="0" max="1"><br><br>
-
-           <label>Type</label>
-           <select name="Type">
-            <option value="Maximiser">Maximiser</option>
-            <option value="Minimiser">Minimiser</option>
-           </select><br><br>
-
-           <button type="submit">Enregistrer</button><br><br>
-           
-           <table border="1">
-            <thead>
-               <tr>
-                 <th>Cours</th>
-                 <th>Poids</th>
-                 <th></th>
-               </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>prgramation</td>
-                    <td>0.20</td>
-                    <td><button type="button">Modifier</button> <button type="button">Supprimer</button></td>
-                </tr>
-                <tr>
-                    <td>Mathematigues</td>
-                    <td>0.15</td>
-                    <td><button type="button">Modifier</button> <button type="button">Supprimer</button></td>
-                </tr>
-                <tr>
-                    <td>Adequation</td>
-                    <td>0.20</td>
-                    <td><button type="button">Modifier</button> <button type="button">Supprimer</button></td>
-                </tr>
-                <tr>
-                    <td>Debouches</td>
-                    <td>0.20</td>
-                    <td><button type="button">Modifier</button> <button type="button">Supprimer</button></td>
-                </tr>
-                <tr>
-                    <td>Difficulte</td>
-                    <td>0.10</td>
-                    <td><button type="button">Modifier</button> <button type="button">Supprimer</button></td>
-                </tr>
-                <tr>
-                    <td>Interet personal </td>
-                    <td>0.15</td>
-                    <td><button type="button">Modifier</button> <button type="button">Supprimer</button></td>
-                </tr>
-            </tbody>
-           </table>
-        </form><br>
-
-       <!4)Fourth >
-       <Form id="fourth">
-
-            <div class="sectionn">
-             <p class="number">4</p>
-             <h1 class="title">Entering student evaluation</h1>
-          </div>
-
-         <label>Etudiant</label>
-         <input type="text" name="Etudiant">
-      
-         <ul>
-           <li>Ai <input type="number" name="Ai" min="1" max="10"></li>
-           <li>cyber security <input type="number" name="Ai" min="1" max="10"></li>
-           <li>Data Science <input type="number" name="Ai" min="1" max="10"></li>
-           <li>System dinformation <input type="number" name="Ai" min="1" max="10"></li>
-         </ul>
-       
-         <button type="submit">Enregistrer</button>
-       </Form><br>
-
-       <!5)Fifith>
-       <Form id="fifth">
-             
-               <div class="sectionn">
-             <p class="number">5</p>
-             <h1 class="title">Show recommended specializations</h1>
-          </div>
-
-          <div input Fifith>
-            <label>Etudiant</label>
-            <div class="inputt Fifith">
-            <input type="text" name="Etudiant"><button type="button"></button>
-            <button type="button">calcul</button>
-            </div>
-          </div><br>
-
-          <table border="1">
-            <thead>
-             <tr>
-                <th>Rang</th>
-                <th>Specializations</th>
-                <th>score</th>
-             </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            </tbody>
+      <!-- 2 -->
+      <section class="card step-card" id="step2">
+        <div class="step-header">
+          <span class="step-number">2</span>
+          <div><h2>Ajout des spécialisations</h2><p>Les alternatives à comparer.</p></div>
+        </div>
+        <form id="second" class="form-grid">
+          <div class="field"><label for="specCode">Code (optionnel)</label><input id="specCode" type="text" placeholder="auto : P5, P6…" /></div>
+          <div class="field"><label for="newSpec">New specialization</label><input id="newSpec" type="text" required /></div>
+          <div class="actions"><button type="submit" class="btn primary">Enregistrer</button></div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Specializations</th><th></th></tr></thead>
+            <tbody id="specsBody"></tbody>
           </table>
-       </Form>
+        </div>
+      </section>
 
+      <!-- 3 -->
+      <section class="card step-card" id="step3">
+        <div class="step-header">
+          <span class="step-number">3</span>
+          <div><h2>Gestion des critères et des poids</h2><p>La somme des poids doit être égale à 1.</p></div>
+        </div>
+        <form id="third" class="form-grid">
+          <div class="field"><label for="course">Course</label><input id="course" type="text" required /></div>
+          <div class="field"><label for="weight">Poids (0 → 1)</label><input id="weight" type="number" min="0" max="1" step="0.01" required /></div>
+          <div class="field full">
+            <label for="type">Type</label>
+            <select id="type"><option value="maximize">Maximiser</option><option value="minimize">Minimiser</option></select>
+          </div>
+          <div class="actions"><button type="submit" class="btn primary">Enregistrer</button></div></form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Cours</th><th>Type</th><th>Poids</th><th></th></tr></thead>
+            <tbody id="criteriaBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="weightSum"></p>
+      </section>
+
+      <!-- 4 -->
+      <section class="card step-card" id="step4">
+        <div class="step-header">
+          <span class="step-number">4</span>
+          <div><h2>Entering student evaluation</h2><p>Note de chaque spécialisation par critère (1 → 10).</p></div>
+        </div>
+        <form id="fourth" class="form-grid">
+          <div class="field full"><label for="studentEval">Etudiant</label><select id="studentEval"></select></div>
+          <div class="field full" id="evalGrid"></div>
+          <div class="actions"><button type="submit" class="btn primary">Enregistrer</button></div>
+        </form>
+      </section>
+
+      <!-- 5 -->
+      <section class="card step-card" id="step5">
+        <div class="step-header">
+          <span class="step-number">5</span>
+          <div><h2>Show recommended specializations</h2><p>Choisissez l'étudiant puis calculez le classement.</p></div>
+        </div>
+        <div class="stack">
+          <div class="field">
+            <label for="studentCalc">Etudiant</label>
+            <div class="inline"><select id="studentCalc"></select><button type="button" class="btn primary" id="calcBtn">Calcul</button></div>
+          </div>
+          <div id="result"></div>
+        </div>
+      </section>
+
+    </main>
+    <footer class="footer"><p>© Decision Support System — Université de Guelma</p></footer>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
