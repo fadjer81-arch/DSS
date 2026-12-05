@@ -1,10 +1,10 @@
 <?php
-// Connexion à MySQL (Workbench : port 3307)
-const DB_HOST = '127.0.0.1';
+// Connexion MySQL pour XAMPP / phpMyAdmin
+const DB_HOST = 'localhost';
 const DB_PORT = 3306;
 const DB_NAME = 'dss_specialization';
 const DB_USER = 'root';
-const DB_PASS = 'fadjer123';
+const DB_PASS = 'paswoord'; // Mot de passe vide selon la configuration phpMyAdmin
 
 header('Content-Type: application/json; charset=utf-8');
 
